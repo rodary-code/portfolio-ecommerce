@@ -1,6 +1,8 @@
-# Dados brutos (baixados via Kaggle, não versionados)
+# Dados brutos e tratados (grandes, regeneráveis via notebooks/src, não versionados)
 data/raw/*
 !data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
 
 # Ambientes e caches Python
 .venv/

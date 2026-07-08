@@ -42,12 +42,25 @@ portfolio-ecommerce/
 ## Estado atual
 
 - [x] Estrutura de pastas e repositório GitHub criados.
-- [ ] Download e ingestão do dataset bruto.
-- [ ] Limpeza e modelagem relacional (EDA inicial).
+- [x] Download e ingestão do dataset bruto (via mirror público no GitHub, ver nota abaixo — sem necessidade de conta Kaggle).
+- [x] Ambiente Python configurado (`.venv` local + `requirements.txt`).
+- [x] Limpeza e modelagem relacional (EDA inicial) — `notebooks/01_eda.ipynb`.
 - [ ] Definição final do(s) modelo(s) de ML a construir.
 - [ ] Definição da ferramenta de dashboard.
 - [ ] Construção do dashboard.
 - [ ] Relatório final / README com principais insights e visuais.
+
+### Nota sobre a fonte dos dados
+
+O usuário optou por não criar conta/token da API do Kaggle. Os 9 CSVs originais do Olist foram obtidos de um mirror público no GitHub (`Ganesh7699/Brazilian-E-Commerce-OList`), cujo conteúdo foi validado batendo exatamente os tamanhos de arquivo do dataset oficial do Kaggle antes do uso. Licença original do dataset (Olist, CC BY-NC-SA 4.0) permite esse uso não comercial/educacional. Os arquivos brutos ficam em `data/raw/` (não versionados, ver `.gitignore`) — para reproduzir, baixar os CSVs e colocá-los nessa pasta.
+
+### Principais achados da EDA inicial (`notebooks/01_eda.ipynb`)
+
+- Base tratada: 96.478 pedidos com status `delivered` (de 99.441 totais), 25 colunas após merges (orders + customers + items + payments + products + reviews).
+- Qualidade dos dados: nulos residuais baixos (~2-3%) em datas de entrega/postagem; resto das colunas-chave completas.
+- **Logística**: apenas 6,8% dos pedidos entregues chegam com atraso frente ao prazo estimado. Prazo estimado médio é de ~23,4 dias, mas a entrega real leva em média ~12 dias — a Olist historicamente superestima bastante o prazo (boa folga, poucos atrasos).
+- **Satisfação vs. atraso**: nota média de avaliação cai de **4,29** (pedidos no prazo) para **2,27** (pedidos atrasados) — o atraso é o fator isolado com maior impacto visível na satisfação, forte candidato a variável-alvo/preditora para o modelo de ML.
+- Gráficos gerados em `reports/figures/`: receita mensal, top 15 categorias por receita, distribuição do atraso na entrega, satisfação vs. atraso.
 
 ## Decisões em aberto
 
@@ -57,3 +70,4 @@ portfolio-ecommerce/
 ## Log de decisões
 
 - **2026-07-08**: Projeto iniciado. Dataset definido como Olist Brazilian E-Commerce. Escopo definido como Python + ML + Dashboard BI.
+- **2026-07-08**: Usuário optou por não usar a API do Kaggle (sem conta). Dados baixados de mirror público no GitHub (ver nota acima). EDA inicial executada com sucesso; achado forte de atraso na entrega vs. satisfação do cliente aponta para esse ser um bom primeiro alvo de modelagem preditiva.
