@@ -1,0 +1,18 @@
+# Dados brutos (baixados via Kaggle, não versionados)
+data/raw/*
+!data/raw/.gitkeep
+
+# Ambientes e caches Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Credenciais
+.env
+kaggle.json
